@@ -2041,7 +2041,29 @@ function createWaste(location) {
     });
 }
 
-wasteLocations.forEach(createWaste);
+wasteLocations.forEach(location => {
+    let x = location.x;
+    let z = location.z;
+
+    let attempts = 0;
+
+    while (
+        buildingFootprints.some(building =>
+            Math.abs(x - building.x) < building.width / 2 + 2 &&
+            Math.abs(z - building.z) < building.depth / 2 + 2
+        ) &&
+        attempts < 20
+    ) {
+        x += 5;
+        attempts++;
+    }
+
+    createWaste({
+        ...location,
+        x,
+        z
+    });
+});
 
 // =====================================================
 // WASTE SORTING OPTIONS
